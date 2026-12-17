@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portofolio project dan sertifikat Fernanda Ziyad.">
+  <title>Portofolio | Fernanda Ziyad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="name"><span class="line"><span>Fernanda Ziyad</span></span><span class="line"><span>Portofolio</span></span></h1>
+      <p id="bio">Kumpulan project dan sertifikat yang saya kerjakan dan raih.</p>
+      <div class="rule"></div>
+    </section>
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="Filter karya">
+        <span class="pill" id="pill"></span>
+        <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true">Semua</button>
+        <button class="tab" type="button" role="tab" data-filter="project" aria-selected="false">Project</button>
+        <button class="tab" type="button" role="tab" data-filter="sertifikat" aria-selected="false">Sertifikat</button>
+      </div>
+    </div>
+    <section class="grid" id="grid" aria-live="polite"></section>
+  </main>
+  <footer>
+    <div class="wrap footer-content">
+      <span>@CopyrightFernandaZiyad2026</span>
+      <a class="btn" href="pemilik.html">Masuk pemilik</a>
+    </div>
+  </footer>
+  <dialog id="detailDialog">
+    <div class="dialog-content detail">
+      <img class="detail-image" id="detailImage" alt="" hidden>
+      <div class="meta" id="detailMeta"></div>
+      <h2 id="detailTitle"></h2>
+      <p class="detail-description" id="detailDescription"></p>
+      <a class="btn primary" id="detailLink" target="_blank" rel="noopener" hidden>Lihat karya</a>
+      <div class="actions"><button type="button" class="btn" id="detailClose">Tutup</button></div>
+    </div>
+  </dialog>
+  <script src="portfolio-data.js"></script>
+  <script src="visitor.js"></script>
+</body>
+</html>

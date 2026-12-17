@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola Portofolio | Pemilik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap owner-page">
+    <header class="owner-header">
+      <div>
+        <p class="eyebrow">AREA PEMILIK</p>
+        <h1>Kelola portofolio</h1>
+      </div>
+      <a class="btn" href="portofolio.html">Lihat halaman pengunjung</a>
+    </header>
+    <section class="owner-panel" id="loginPanel">
+      <h2 id="loginTitle">Masuk sebagai pemilik</h2>
+      <p id="loginMessage">Masukkan PIN lokal untuk mengelola portofolio.</p>
+      <form id="loginForm" class="owner-form" novalidate>
+        <label>PIN lokal<input name="pin" type="password" minlength="8" autocomplete="current-password" required></label>
+        <p class="error" id="loginError" role="alert"></p>
+        <button class="btn primary" id="loginSubmit" type="submit">Masuk</button>
+      </form>
+      <p class="note">PIN hanya berlaku di browser ini dan bukan perlindungan keamanan sungguhan. Jangan gunakan halaman ini sebagai sistem login aman untuk situs publik.</p>
+    </section>
+    <section id="managePanel" hidden>
+      <div class="owner-panel">
+        <div class="panel-heading">
+          <div><h2>Profil</h2><p>Perbarui nama dan perkenalan di halaman pengunjung.</p></div>
+        </div>
+        <form id="profileForm" class="owner-form">
+          <label>Nama<input name="name" maxlength="100" required></label>
+          <label>Perkenalan<textarea name="bio" maxlength="300"></textarea></label>
+          <div class="actions"><button class="btn primary" type="submit">Simpan profil</button></div>
+          <p class="success" id="profileNotice" role="status"></p>
+        </form>
+      </div>
+      <div class="owner-panel">
+        <div class="panel-heading">
+          <div><h2>Karya</h2><p>Tambah atau hapus project dan sertifikat.</p></div>
+          <button class="btn primary" type="button" id="showItemForm">Tambah karya</button>
+        </div>
+        <form id="itemForm" class="owner-form" hidden novalidate>
+          <label>Judul<input name="title" required maxlength="80" placeholder="Contoh: Aplikasi kasir"></label>
+          <div class="form-row">
+            <label>Jenis<select name="type"><option value="project">Project</option><option value="sertifikat">Sertifikat</option></select></label>
+            <label>Tahun<input name="year" inputmode="numeric" maxlength="4" placeholder="2026"></label>
+          </div>
+          <label>Deskripsi atau penerbit<textarea name="desc" maxlength="220"></textarea></label>
+          <label>Tautan (opsional)<input name="url" type="url" placeholder="https://..."></label>
+          <label>Gambar sampul (opsional)<input name="img" type="file" accept="image/*"></label>
+          <p class="error" id="itemError" role="alert"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="cancelItem">Batal</button>
+            <button class="btn primary" type="submit">Simpan karya</button>
+          </div>
+        </form>
+        <div class="item-list" id="itemList"></div>
+      </div>
+      <div class="owner-footer">
+        <a href="portofolio.html">Kembali ke halaman pengunjung</a>
+        <button class="btn" type="button" id="logout">Keluar mode pemilik</button>
+      </div>
+    </section>
+  </main>
+  <script src="portfolio-data.js"></script>
+  <script src="owner.js"></script>
+</body>
+</html>
